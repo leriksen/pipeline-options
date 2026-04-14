@@ -1,0 +1,25 @@
+pool:
+  vmImage: ubuntu-latest
+
+parameters
+  - name: group
+    type: object
+    default:
+      - dev.default
+
+trigger: none
+
+stages:
+  - stage: deploy
+    displayName: Deploy
+    jobs:
+      - deployment: deploy
+        displayName: deploy test
+        environment: dev.default
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - bash: |
+                    echo hello
+
