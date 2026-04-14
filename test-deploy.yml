@@ -1,7 +1,7 @@
 pool:
   vmImage: ubuntu-latest
 
-parameters
+parameters:
   - name: group
     type: object
     default:
