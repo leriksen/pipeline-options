@@ -14,7 +14,8 @@ stages:
     displayName: Deploy
     jobs:
       - job: deploy
-        condition: in(parameters.group, 'not.dev.default'))
+        condition: containsValue(parameters.group, 'not.dev.default')
+
         displayName: deploy test
         steps:
           - bash: |
