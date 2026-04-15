@@ -13,13 +13,19 @@ stages:
   - stage: deploy
     displayName: Deploy
     jobs:
-      - deployment: deploy
+      - job: deploy
+        condition: in(parameters.group, 'not.dev.default'))
         displayName: deploy test
-        environment: dev.default
-        strategy:
-          runOnce:
-            deploy:
-              steps:
-                - bash: |
-                    echo hello
-
+        steps:
+          - bash: |
+              echo hello
+#      - deployment: deploy
+#        displayName: deploy test
+#        environment: dev.default
+#        strategy:
+#          runOnce:
+#            deploy:
+#              steps:
+#                - bash: |
+#                    echo hello
+#
