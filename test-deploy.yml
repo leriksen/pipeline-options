@@ -2,12 +2,18 @@ pool:
   vmImage: ubuntu-latest
 
 parameters:
-  - name: group
-    type: object
-    default:
-      - dev.default
-      - tst.default
-      - prd.default
+  - name: deployDev
+    displayName: Dev
+    type: boolean
+    default: true
+  - name: deployTst
+    displayName: Test
+    type: boolean
+    default: false
+  - name: deployPrd
+    displayName: Prod
+    type: boolean
+    default: false
 
 trigger: none
 
@@ -15,20 +21,23 @@ stages:
   - stage: deploy
     displayName: Deploy
     jobs:
-      - job: deploy
-        condition: ${{ containsValue(parameters.group, 'dev.default') }}
-
-        displayName: deploy test
+      - job: deployDev
+        condition: ${{ eq(parameters.deployDev, true) }}
+        displayName: Deploy Dev
         steps:
           - bash: |
               echo hello
-#      - deployment: deploy
-#        displayName: deploy test
-#        environment: dev.default
-#        strategy:
-#          runOnce:
-#            deploy:
-#              steps:
-#                - bash: |
-#                    echo hello
-#
+
+      - job: deployTst
+        condition: ${{ eq(parameters.deployTst, true) }}
+        displayName: Deploy Test
+        steps:
+          - bash: |
+              echo hello
+
+      - job: deployPrd
+        condition: ${{ eq(parameters.deployPrd, true) }}
+        displayName: Deploy Prod
+        steps:
+          - bash: |
+              echo hello
