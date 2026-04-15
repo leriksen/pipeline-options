@@ -6,6 +6,8 @@ parameters:
     type: object
     default:
       - dev.default
+      - tst.default
+      - prd.default
 
 trigger: none
 
