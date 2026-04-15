@@ -14,7 +14,7 @@ stages:
     displayName: Deploy
     jobs:
       - job: deploy
-        condition: ${{ containsValue(parameters.group, 'not.dev.default') }}
+        condition: ${{ containsValue(parameters.group, 'dev.default') }}
 
         displayName: deploy test
         steps:
